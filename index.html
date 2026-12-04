@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b2417">
+<title>Global Table | Menu</title>
+<link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--gold:#ffc61a;--gold2:#c9a24a;--ink:#fff;--mute:#a9b7ad}
+*{box-sizing:border-box;margin:0}
+html{background:#061509}
+body{font-family:"Quicksand","Segoe UI",Tahoma,sans-serif;color:var(--ink);min-height:100vh;line-height:1.4;
+  background:
+   radial-gradient(ellipse 90% 40% at 50% 0%,#215a3d 0%,transparent 70%),
+   repeating-linear-gradient(45deg,rgba(255,255,255,.015) 0 2px,transparent 2px 5px),
+   linear-gradient(#0f3322,#0a2315 55%,#061509);
+  padding-bottom:calc(90px + env(safe-area-inset-bottom))}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.wrap{max-width:520px;margin:0 auto;padding:0 20px;position:relative}
+.topline{height:3px;background:linear-gradient(90deg,transparent,var(--gold2),transparent)}
+.orn{position:absolute;top:0;width:64px;height:64px;pointer-events:none}
+.orn.r{right:0;transform:scaleX(-1)}
+.orn.l{left:0}
+header{text-align:center;padding:calc(26px + env(safe-area-inset-top)) 0 6px}
+.logo{width:70px;height:70px;border-radius:16px;background:#fff;margin:0 auto 14px;display:grid;place-items:center;font-size:38px;overflow:hidden}
+.logo img{width:100%;height:100%;object-fit:contain}
+h1{font-size:28px;font-weight:700;color:#e9efe9;letter-spacing:.3px}
+.sub{color:var(--mute);font-size:14px;margin-top:2px}
+.tabs{position:sticky;top:0;z-index:5;margin:0 -20px;padding:18px 20px 12px;background:linear-gradient(#0f3322 70%,rgba(15,51,34,0))}
+.tabs div{display:flex;gap:10px;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}
+.tabs div::-webkit-scrollbar{display:none}
+.tabs button{flex:none;padding:12px 22px;border-radius:999px;background:#f4f4f2;color:#444;font-weight:700;font-size:15px}
+.tabs button.on{background:var(--gold);color:#222}
+h2{color:var(--gold);font-size:22px;font-weight:700;text-transform:uppercase;letter-spacing:.5px;margin:14px 0 14px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:22px 16px}
+.dish{min-width:0}
+.ph{position:relative;aspect-ratio:1/1;border-radius:18px;overflow:hidden;display:grid;place-items:center;font-size:68px;
+  background:radial-gradient(circle at 50% 45%,#f6efe4 0 38%,#e0cfae 39% 52%,#bfa57a 53%);box-shadow:0 8px 20px -8px rgba(0,0,0,.6)}
+.ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.dish h3{font-size:16px;font-weight:700;margin-top:10px}
+.dish p{color:var(--mute);font-size:15px;margin-top:3px}
+.price{color:var(--gold);font-weight:700;font-size:17px;margin-top:6px}
+.order{position:fixed;inset-inline:16px;bottom:max(14px,env(safe-area-inset-bottom));max-width:488px;margin:0 auto;height:54px;border-radius:999px;background:var(--gold);color:#222;font-weight:700;font-size:17px;display:flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;box-shadow:0 10px 26px -8px rgba(0,0,0,.7);z-index:6}
+footer{text-align:center;color:var(--mute);font-size:13px;margin-top:30px}
+@media(max-width:360px){.ph{font-size:52px}.dish h3{font-size:15px}}
+</style>
+</head>
+<body>
+<div class="topline"></div>
+<div class="wrap">
+  <svg class="orn l" viewBox="0 0 80 80" aria-hidden="true"><g fill="none" stroke="#c9a24a" stroke-width="1.6"><path d="M3 77V22C3 11 11 3 22 3h55"/><path d="M11 77V30c0-10 9-19 19-19h47" opacity=".55"/><path d="M20 20c11 0 16 8 16 15-9 0-16-5-16-15z" fill="#c9a24a" stroke="none"/></g></svg>
+  <svg class="orn r" viewBox="0 0 80 80" aria-hidden="true"><g fill="none" stroke="#c9a24a" stroke-width="1.6"><path d="M3 77V22C3 11 11 3 22 3h55"/><path d="M11 77V30c0-10 9-19 19-19h47" opacity=".55"/><path d="M20 20c11 0 16 8 16 15-9 0-16-5-16-15z" fill="#c9a24a" stroke="none"/></g></svg>
+  <header>
+    <div class="logo" id="logo"><span aria-hidden="true">🌍</span></div>
+    <h1 id="name"></h1>
+    <div class="sub" id="sub"></div>
+  </header>
+  <nav class="tabs"><div id="tabs"></div></nav>
+  <main>
+    <h2 id="ctitle"></h2>
+    <div class="grid" id="grid"></div>
+  </main>
+  <footer id="foot"></footer>
+</div>
+<a class="order" id="order" href="#" target="_blank" rel="noopener"></a>
+
+<script>
+/* =====================================================================
+   EDIT THIS PART: name, logo, colours, WhatsApp and the menu itself
+   ===================================================================== */
+const R = {
+  name: "Global Table",
+  tagline: "World Cuisine",
+  logo: "",                  // e.g. "logo.png" next to this file. Empty = globe icon
+  currency: "$",             // shown before the price, e.g. "$" or use "MAD" after (see priceAfter)
+  priceAfter: false,         // true = "10 MAD", false = "$10.00"
+  decimals: 2,               // 0 for no decimals
+  whatsapp: "",              // optional: country code, no + or spaces. Empty = no order button
+  gold: "#ffc61a"            // accent colour
+};
+
+/* Each dish: name, desc, price, img (your photo file, optional), emoji (shown if no photo) */
+const MENU = [
+  {title:"Pizzas", items:[
+    {name:"Margherita Pizza", desc:"Tomato sauce, mozzarella and fresh basil.", price:10, img:"", emoji:"🍕"},
+    {name:"BBQ Chicken Pizza", desc:"BBQ chicken, mozzarella, red onions and smoky sauce.", price:13, img:"", emoji:"🍕"},
+    {name:"Four Cheese Pizza", desc:"Mozzarella, cheddar, parmesan and blue cheese.", price:12, img:"", emoji:"🧀"},
+    {name:"Pepperoni Pizza", desc:"Spicy pepperoni, mozzarella and tomato sauce.", price:12, img:"", emoji:"🍕"}
+  ]},
+  {title:"Pastas", items:[
+    {name:"Spaghetti Carbonara", desc:"Creamy egg sauce, crispy beef bacon and parmesan.", price:11, img:"", emoji:"🍝"},
+    {name:"Penne Arrabbiata", desc:"Spicy tomato sauce, garlic and fresh parsley.", price:10, img:"", emoji:"🍝"},
+    {name:"Fettuccine Alfredo", desc:"Rich cream sauce with grilled chicken.", price:12, img:"", emoji:"🍝"},
+    {name:"Beef Lasagna", desc:"Layers of pasta, beef ragù and baked cheese.", price:13, img:"", emoji:"🥘"}
+  ]},
+  {title:"Burgers & Grill", items:[
+    {name:"Classic Burger", desc:"Beef patty, cheddar, lettuce, tomato and house sauce.", price:11, img:"", emoji:"🍔"},
+    {name:"Crispy Chicken Burger", desc:"Crunchy chicken, pickles and garlic mayo.", price:10, img:"", emoji:"🍔"},
+    {name:"Grilled Chicken Plate", desc:"With rice, grilled vegetables and herb butter.", price:14, img:"", emoji:"🍗"},
+    {name:"Fries Basket", desc:"Golden fries with ketchup and mayo.", price:4, img:"", emoji:"🍟"}
+  ]},
+  {title:"Italian Desserts", items:[
+    {name:"Tiramisu", desc:"Coffee-soaked layers with mascarpone cream.", price:7, img:"", emoji:"🍰"},
+    {name:"Panna Cotta", desc:"Silky vanilla cream with berry sauce.", price:6, img:"", emoji:"🍮"},
+    {name:"Chocolate Lava Cake", desc:"Warm cake with a molten chocolate centre.", price:8, img:"", emoji:"🍫"},
+    {name:"Gelato Trio", desc:"Three scoops: vanilla, chocolate and pistachio.", price:5, img:"", emoji:"🍨"}
+  ]},
+  {title:"Drinks", items:[
+    {name:"Fresh Lemonade", desc:"Squeezed lemons, mint and a little sugar.", price:4, img:"", emoji:"🍋"},
+    {name:"Iced Tea", desc:"Peach flavoured, served over ice.", price:4, img:"", emoji:"🧊"},
+    {name:"Cappuccino", desc:"Espresso with steamed milk foam.", price:4, img:"", emoji:"☕"},
+    {name:"Sparkling Water", desc:"500 ml, chilled.", price:3, img:"", emoji:"🥤"}
+  ]}
+];
+/* ===================================================================== */
+
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const fmt = n => { const v = Number(n).toFixed(R.decimals); return R.priceAfter ? v + " " + R.currency : R.currency + v; };
+let cur = 0;
+
+document.documentElement.style.setProperty("--gold", R.gold);
+document.title = R.name + " | Menu";
+$("name").textContent = R.name;
+$("sub").textContent = R.tagline;
+$("foot").textContent = "© " + new Date().getFullYear() + " " + R.name;
+if (R.logo) {
+  const im = new Image(); im.alt = ""; im.onload = () => { $("logo").innerHTML = ""; $("logo").appendChild(im); }; im.src = R.logo;
+}
+if (R.whatsapp) {
+  $("order").textContent = "💬 Order on WhatsApp";
+  $("order").href = "https://wa.me/" + R.whatsapp + "?text=" + encodeURIComponent("Hello, I would like to order from " + R.name + ":");
+} else $("order").style.display = "none";
+
+function show(i) {
+  cur = i;
+  const c = MENU[i];
+  $("ctitle").textContent = c.title;
+  $("grid").innerHTML = c.items.map(d =>
+    '<article class="dish"><div class="ph"><span aria-hidden="true">' + esc(d.emoji || "🍽️") + "</span>" +
+    (d.img ? '<img src="' + esc(d.img) + '" alt="' + esc(d.name) + '" loading="lazy" onerror="this.remove()">' : "") + "</div>" +
+    "<h3>" + esc(d.name) + "</h3><p>" + esc(d.desc || "") + '</p><div class="price">' + fmt(d.price) + "</div></article>").join("");
+  [...$("tabs").querySelectorAll("button")].forEach((b, k) => b.classList.toggle("on", k === i));
+}
+
+$("tabs").innerHTML = MENU.map((c, i) => '<button data-i="' + i + '">' + esc(c.title) + "</button>").join("");
+$("tabs").onclick = e => {
+  const b = e.target.closest("button"); if (!b) return;
+  show(+b.dataset.i);
+  b.scrollIntoView({inline: "center", block: "nearest", behavior: "smooth"});
+  $("ctitle").scrollIntoView({block: "start"});
+};
+show(0);
+</script>
+</body>
+</html>
